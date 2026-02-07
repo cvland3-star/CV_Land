@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV Land</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.12);
+      --text:#f3f4f6;
+      --muted:#a8b2c3;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --accent:#60a5fa;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(96,165,250,.22), transparent 60%),
+                  linear-gradient(180deg, #0a0f1f 0%, #070a13 70%, #05060b 100%);
+    }
+
+    /* ===== HERO / COVER ===== */
+    .hero{
+      position:relative;
+      min-height: 330px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 26px 16px;
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:url("header.jpg"); /* صورة الخلفية */
+      background-size:cover;
+      background-position:68% center; /* لتحريك الصورة وإخفاء اللوجو القديم */
+      transform:scale(1.02);
+      filter:saturate(1.05) contrast(1.05);
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.40), rgba(0,0,0,.72));
+    }
+    .hero-inner{
+      position:relative;
+      width:min(1200px, 100%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      text-align:center;
+    }
+    .logo{
+      width:120px; height:120px;
+      border-radius: 34px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.20);
+      box-shadow: var(--shadow);
+      background:#111827;
+      display:grid; place-items:center;
+    }
+    .logo img{width:100%; height:100%; object-fit:cover; display:block;}
+    .brand{
+      margin:0;
+      font-weight:900;
+      letter-spacing:.4px;
+      font-size: clamp(30px, 4.3vw, 48px);
+      text-shadow: 0 12px 28px rgba(0,0,0,.55);
+    }
+    .tagline{
+      margin:0;
+      font-weight:900;
+      font-size: clamp(22px, 3vw, 34px); /* أكبر */
+      text-shadow: 0 10px 22px rgba(0,0,0,.6);
+    }
+
+    /* ===== CONTACT BAR ===== */
+    .contactbar{
+      position:relative;
+      margin-top: 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .chip{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration:none;
+      font-weight:800;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    .chip:hover{ background: rgba(255,255,255,.12); }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: rgba(255,255,255,.7);
+      box-shadow: 0 0 0 4px rgba(255,255,255,.10);
+    }
+    .chip small{ color: rgba(255,255,255,.80); font-weight:700; }
+
+    /* ===== LAYOUT ===== */
+    .wrap{
+      width:min(1200px, 100%);
+      margin: 18px auto 80px;
+      padding: 0 16px;
+    }
+
+    /* ===== STICKY NAV (أقسام فوق) ===== */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin-top: -18px;
+      padding: 10px;
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      background: rgba(8,10,18,.58);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .navlist{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding: 4px;
+      scroll-snap-type:x mandatory;
+    }
+    .navbtn{
+      scroll-snap-align:start;
+      flex: 0 0 auto;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight:900;
+      white-space:nowrap;
+      text-decoration:none;
+    }
+    .navbtn:hover{ background: rgba(255,255,255,.10); }
+
+    /* مهم: عشان السكروول ما يخبطش في الشريط المثبت */
+    section.service{
+      scroll-margin-top: 90px;
+      margin-top: 18px;
+    }
+
+    /* ===== SERVICE CARD ===== */
+    .service-card{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 12px 40px rgba(0,0,0,.30);
+      overflow:hidden;
+    }
+    .service-head{
+      padding: 14px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+    }
+    .service-title{
+      margin:0;
+      font-weight:900;
+      font-size: 20px;
+    }
+    .price{
+      font-weight:900;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      color: #fff;
+    }
+
+    /* ===== GALLERY: BIG IMAGES ===== */
+    .gallery{
+      padding: 14px;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .imgcard{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      overflow:hidden;
+      height: 300px; /* صور كبيرة */
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .imgcard img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .ph{
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      font-size: 34px;
+      color: rgba(255,255,255,.85);
+      background: radial-gradient(420px 220px at 20% 0%, rgba(96,165,250,.16), transparent 60%),
+                  linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    .ph small{
+      position:absolute;
+      bottom:10px;
+      left:14px;
+      font-size: 12px;
+      color: rgba(255,255,255,.60);
+      direction:ltr;
+      font-weight:700;
+    }
+
+    .more{ display:none; margin-top: 12px; }
+
+    .toggle{
+      margin-top: 12px;
+      width:100%;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      padding: 12px 14px;
+      cursor:pointer;
+      font-weight:900;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .toggle:hover{ background: rgba(255,255,255,.11); }
+    .arrow{ transition: transform .2s ease; display:inline-block; }
+    .opened .arrow{ transform: rotate(180deg); }
+
+    /* ===== PRICE FOOTER (السعر تحت كمان) ===== */
+    .service-foot{
+      padding: 12px 14px;
+      border-top:1px solid rgba(255,255,255,.08);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.02);
+      font-weight:900;
+    }
+    .service-foot .muted{ color: rgba(255,255,255,.70); font-weight:800; }
+
+    /* responsive: 3 صور جنب بعض على الديسكتوب */
+    @media (min-width: 900px){
+      .cards{ grid-template-columns: repeat(3, 1fr); }
+      .imgcard{ height: 250px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo"><img src="logo.png" alt="CV Land Logo"></div>
+      <h1 class="brand">CV Land</h1>
+      <p class="tagline">سيرة ذاتية احترافية</p>
+
+      <div class="contactbar">
+        <a class="chip" href="https://wa.me/9665556800485" target="_blank" rel="noopener"><span class="dot"></span> واتساب <small>+9665556800485</small></a>
+        <a class="chip" href="#" target="_blank" rel="noopener"><span class="dot"></span> إنستجرام <small>@cv_land</small></a>
+        <a class="chip" href="#" target="_blank" rel="noopener"><span class="dot"></span> X <small>@TheLand_cv</small></a>
+        <a class="chip" href="#" target="_blank" rel="noopener"><span class="dot"></span> فيسبوك <small>/cvland</small></a>
+        <a class="chip" href="#" target="_blank" rel="noopener"><span class="dot"></span> سناب <small>cv_land</small></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- شريط البنود ثابت فوق -->
+    <nav class="nav">
+      <div class="navlist" id="navlist"></div>
+    </nav>
+
+    <!-- الأقسام تحت بعض -->
+    <div id="sections"></div>
+
+  </main>
+
+<script>
+  // ✅ الأقسام + الأسعار (عدّل براحتك)
+  const SERVICES = [
+    { id:"ar-modern", title:"سيرة ذاتية عربي مودرن", price:"30 ر.س" },
+    { id:"en-modern", title:"سيرة ذاتية إنجليزي مودرن", price:"35 ر.س" },
+    { id:"ar-info", title:"سيرة ذاتية عربي انفوجرافيك", price:"45 ر.س" },
+    { id:"en-info", title:"سيرة ذاتية إنجليزي انفوجرافيك", price:"50 ر.س" },
+    { id:"bi-modern", title:"سيرة ذاتية لغتين في صفحة واحدة مودرن", price:"55 ر.س" },
+    { id:"bi-info", title:"سيرة ذاتية لغتين في صفحة واحدة انفوجرافيك", price:"65 ر.س" },
+    { id:"ats", title:"سيرة ذاتية ATS", price:"40 ر.س" },
+    { id:"review", title:"تقييم السيرة الذاتية", price:"20 ر.س" },
+    { id:"linkedin", title:"لينكد ان", price:"60 ر.س" },
+    { id:"wedding", title:"دعوات زفاف", price:"30 ر.س" },
+    { id:"special", title:"تصاميم خاصة", price:"حسب الطلب" },
+  ];
+
+  const navlist = document.getElementById("navlist");
+  const sections = document.getElementById("sections");
+
+  function placeholderCard(n){
+    const div = document.createElement("div");
+    div.className = "imgcard";
+    div.innerHTML = `
+      <div class="ph">
+        ${n}
+        <small>Image ${n}</small>
+      </div>
+    `;
+    return div;
+  }
+
+  function buildServiceSection(service){
+    const section = document.createElement("section");
+    section.className = "service";
+    section.id = service.id;
+
+    const card = document.createElement("div");
+    card.className = "service-card";
+
+    // Header (العنوان + السعر)
+    const head = document.createElement("div");
+    head.className = "service-head";
+    head.innerHTML = `
+      <h2 class="service-title">${service.title}</h2>
+      <div class="price">السعر: ${service.price}</div>
+    `;
+
+    // Gallery: أول 3
+    const gallery = document.createElement("div");
+    gallery.className = "gallery";
+
+    const first = document.createElement("div");
+    first.className = "cards";
+    [1,2,3].forEach(n => first.appendChild(placeholderCard(n)));
+
+    // More: 4..15
+    const moreWrap = document.createElement("div");
+    moreWrap.className = "more";
+    const more = document.createElement("div");
+    more.className = "cards";
+    for(let n=4; n<=15; n++) more.appendChild(placeholderCard(n));
+    moreWrap.appendChild(more);
+
+    // Toggle
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toggle";
+    toggle.innerHTML = `عرض المزيد <span class="arrow">▼</span>`;
+
+    const container = document.createElement("div");
+    container.appendChild(first);
+    container.appendChild(moreWrap);
+    container.appendChild(toggle);
+
+    toggle.addEventListener("click", () => {
+      const opened = container.classList.toggle("opened");
+      moreWrap.style.display = opened ? "block" : "none";
+      toggle.innerHTML = opened ? `إخفاء <span class="arrow">▼</span>` : `عرض المزيد <span class="arrow">▼</span>`;
+      if(opened) moreWrap.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    gallery.appendChild(container);
+
+    // Footer price (السعر تحت كمان)
+    const foot = document.createElement("div");
+    foot.className = "service-foot";
+    foot.innerHTML = `
+      <div>السعر النهائي: <span>${service.price}</span></div>
+      <div class="muted">للطلب والتواصل استخدم الأزرار بالأعلى</div>
+    `;
+
+    card.appendChild(head);
+    card.appendChild(gallery);
+    card.appendChild(foot);
+
+    section.appendChild(card);
+    return section;
+  }
+
+  // بناء شريط البنود (مثبت) — ينزل للقسم
+  SERVICES.forEach(s => {
+    const a = document.createElement("a");
+    a.className = "navbtn";
+    a.href = "#" + s.id;
+    a.textContent = s.title;
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById(s.id).scrollIntoView({behavior:"smooth", block:"start"});
+      history.replaceState(null, "", "#" + s.id);
+    });
+    navlist.appendChild(a);
+  });
+
+  // بناء الأقسام تحت بعض
+  SERVICES.forEach(s => sections.appendChild(buildServiceSection(s)));
+</script>
+
+</body>
+</html>
